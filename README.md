@@ -5,9 +5,7 @@
 [![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-black?style=flat-square)](https://ollama.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a78bfa?style=flat-square)](LICENSE)
 
-LLM-powered automation tool that reads inbound engineering quote emails, extracts structured data, drafts customer and admin replies, and generates internal tracker rows, reducing manual data entry in quote workflows.
-
-Supports free local models via Ollama (Mistral 7B, Phi-3 Mini) and OpenAI GPT.
+Automates engineering quote email processing: reads inbound messages, extracts structured fields, drafts customer and admin replies, and generates internal tracker rows. Field extraction accuracy: GPT-4 96%, Phi-3 Mini 61%, Mistral 7B 59% (free local models via Ollama or OpenAI GPT). Streamlit app with supervisor approval workflow before sending. Stack: Python 3.10+, Streamlit, Ollama, OpenAI API.
 
 ---
 
@@ -20,6 +18,14 @@ Supports free local models via Ollama (Mistral 7B, Phi-3 Mini) and OpenAI GPT.
 | Mistral 7B | 59% | Similar to Phi-3 on structured emails |
 
 GPT-4 is the only model that reliably handles all field types in a single pass. Local models are free and useful for prototyping or lower-stakes workflows.
+
+---
+
+## Measurement method and limits
+
+The figures above are reported project benchmarks, not a reproducible evaluation. This repository does not retain the labelled email set, the number of messages or fields scored, the scoring rule, prompt version, or exact model snapshot used for the comparison. The implementation currently requests `gpt-4o-mini`, while the table uses the older label "GPT-4".
+
+Treat the reported 96% figure as indicative only. Before using it in a CV, case study or client conversation, add a synthetic labelled evaluation set, record field-level exact-match scoring, retain the evaluation script and report the sample size, prompt version and model identifier alongside the result.
 
 ---
 
